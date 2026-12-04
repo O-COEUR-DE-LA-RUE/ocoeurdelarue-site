@@ -44,6 +44,9 @@
 .wall-group h3{font-size:1rem;font-weight:600;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
 .wall{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
 .wall li{position:relative;background:#fff;border-radius:16px;aspect-ratio:3/2;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.wall-name{display:grid;place-content:center;height:100%;padding:8px;text-align:center;color:#171717;font-size:clamp(.75rem,1.2vw,1.1rem);line-height:1.2}
+.wall-name strong,.wall-name span{display:block}
+.wall-name span{margin-top:4px;font-size:.8em}
 .wall img{position:absolute;inset:18%;width:64%;height:64%;max-width:none;object-fit:contain}
 .ways{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:clamp(40px,6vw,64px);border-top:1px solid rgba(255,255,255,.16)}
 .ways li{padding:30px 30px 30px 0;border-bottom:1px solid rgba(255,255,255,.16)}
@@ -157,7 +160,8 @@
           <li><img src="logos/bapif.png" alt="Banque Alimentaire de Paris et d’Île-de-France" loading="lazy" width="605" height="125"></li>
           <li><img src="logos/phenix.png" alt="Phenix, l’anti-gaspi" loading="lazy" width="520" height="244"></li>
           <li><img src="logos/monoprix.png" alt="Monoprix" loading="lazy" width="372" height="216"></li>
-          <li><img src="logos/rungis.png" alt="Rungis Marché international" loading="lazy" width="438" height="136"></li>
+          <li><img src="logos/rungis.png" alt="Marché International de Rungis (SEMMARIS)" loading="lazy" width="438" height="136"></li>
+          <li><a class="wall-name" href="https://www.groupe-sos.org/structure/aci-le-potager-de-marianne/"><strong>ANDÈS</strong><span>Le Potager de Marianne, Rungis</span></a></li>
           <li><img src="logos/hmarket.png" alt="Hmarket" loading="lazy" width="384" height="388"></li>
           <li><img src="logos/jeff-de-bruges.png" alt="Jeff de Bruges" loading="lazy" width="360" height="359"></li>
           <li><img src="logos/atelier-des-chefs.png" alt="L’Atelier des Chefs" loading="lazy" width="320" height="320"></li>
@@ -183,7 +187,8 @@
         <h3>Associations et quartier</h3>
         <ul class="wall">
           <li><img src="logos/ligue-enseignement.png" alt="Ligue de l’enseignement, Fédération de Paris" loading="lazy" width="383" height="325"></li>
-          <li><img src="logos/impact-campus.png" alt="Impact Campus, Groupe SOS" loading="lazy" width="420" height="195"></li>
+          <li><img src="logos/impact-campus.png" alt="Impact Campus" loading="lazy" width="420" height="195"></li>
+          <li><div class="wall-name"><strong>Groupe SOS Consulting</strong><span>Programme d’engagement citoyen</span></div></li>
           <li><img src="logos/inspi.png" alt="Inspi" loading="lazy" width="360" height="161"></li>
         </ul>
       </div>
