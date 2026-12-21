@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notre application — O Cœur de la Rue</title>
+<meta name="description" content="L’application d’O Cœur de la Rue, construite par l’association : les bénévoles choisissent leurs actions, les étudiants et les familles font leur demande, et chacun trouve les lieux utiles près de chez lui.">
+<link rel="canonical" href="https://www.ocoeurdelarue.org/appli">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="O Cœur de la Rue">
+<meta property="og:title" content="Notre application — O Cœur de la Rue">
+<meta property="og:description" content="L’application d’O Cœur de la Rue, construite par l’association : les bénévoles choisissent leurs actions, les étudiants et les familles font leur demande, et chacun trouve les lieux utiles près de chez lui.">
+<meta property="og:url" content="https://www.ocoeurdelarue.org/appli">
+<meta property="og:image" content="https://www.ocoeurdelarue.org/photos/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L’équipe et les bénévoles d’O Cœur de la Rue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/commun.css">
+<style>
+.p-hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:var(--black)}
+.p-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.15) 100%)}
+.p-hero-in{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 22px clamp(50px,9vh,100px)}
+.p-hero h1{font-family:var(--display);font-weight:900;font-size:clamp(2.67rem,8.2vw,6.97rem);line-height:1;max-width:11ch;letter-spacing:-.035em}
+.p-hero p{margin-top:22px;font-size:clamp(1.0625rem,1.6vw,1.3125rem);max-width:38ch;color:#e4e4e4}
+.light{background:var(--paper);color:var(--ink);padding:clamp(90px,12vw,150px) 22px}
+.dark{background:var(--black);color:var(--white);padding:clamp(90px,12vw,150px) 22px}
+.wrap{max-width:1100px;margin:0 auto}
+.h2{font-family:var(--display);font-weight:900;font-size:clamp(2.05rem,5.33vw,4.51rem);line-height:1;max-width:14ch;letter-spacing:-.035em}
+.lead{margin-top:20px;font-size:1.1875rem;max-width:44ch;color:var(--muted)}
+.dark .lead{color:var(--night-muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+.missions{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.mission{position:relative;border-radius:26px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;background:#1d1d1d}
+.mission img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mission::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 60%)}
+.mission div{position:relative;z-index:1;padding:clamp(24px,3vw,36px);color:#fff}
+.mission h3{font-family:var(--display);font-weight:800;font-size:clamp(1.64rem,2.79vw,2.25rem);line-height:1;letter-spacing:-.035em}
+.mission p{margin-top:10px;max-width:34ch;color:#e4e4e4}
+.extras{margin-top:28px;font-size:1.0625rem;color:var(--muted);max-width:60ch}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(40px,6vw,64px);border-top:1px solid rgba(255,255,255,.16)}
+.steps li{padding:30px 30px 0 0}
+.steps li + li{padding-left:30px;border-left:1px solid rgba(255,255,255,.16)}
+.steps b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(2.87rem,5.74vw,4.51rem);line-height:.85;color:var(--red);letter-spacing:-.035em}
+.steps h3{margin-top:14px;font-size:1.25rem;font-weight:600}
+.steps p{margin-top:6px;color:var(--night-muted);max-width:28ch}
+@media (max-width:899px){
+  .missions,.steps{grid-template-columns:1fr}
+  .mission{min-height:380px}
+  .steps li + li{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.16);margin-top:30px}
+}
+
+/* Frise de l'inscription (21/12/2026) : horizontale sur ordinateur, verticale sur téléphone */
+.frise{list-style:none;position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin-top:clamp(40px,6vw,64px)}
+.frise::before{content:"";position:absolute;top:27px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--red)}
+.frise li{position:relative;text-align:center;padding:0 14px}
+.frise .dot{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--red);color:var(--red)}
+.frise li:first-child .dot{background:var(--red);color:#fff}
+.frise svg{width:26px;height:26px}
+.frise h3{margin-top:16px;font-size:1.2rem;font-weight:600}
+.frise p{margin:6px auto 0;color:var(--muted);max-width:24ch}
+@media (max-width:899px){
+  .frise{grid-template-columns:1fr;row-gap:30px}
+  .frise::before{display:none}
+  .frise li:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:-30px;width:2px;background:var(--red)}
+  .frise li{text-align:left;padding:4px 0 0 78px;min-height:56px}
+  .frise .dot{position:absolute;left:0;top:0}
+  .frise h3{margin-top:0}
+  .frise p{margin-left:0}
+}
+
+/* thème clair */
+.p-hero{color:#fff}
+.light{background:#fff}
+.dark{background:var(--soft);color:var(--ink)}
+.dark .lead,.other,.steps p,.ways p{color:var(--muted)}
+.other a{color:var(--ink)}
+.give-alt{background:#fff;border:0;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.steps,.steps li + li,.ways,.ways li,.ways li:nth-child(even){border-color:var(--line)!important}
+.mission{box-shadow:0 20px 50px rgba(0,0,0,.12)}
+
+/* Page « Notre application » (21/12/2026) */
+.a-hero{padding:clamp(70px,10vw,120px) 22px clamp(60px,8vw,100px);text-align:center;background:#fff}
+.kicker{font:700 .8125rem/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.a-hero h1{margin:16px auto 0;font-family:var(--display);font-weight:900;font-size:clamp(2.67rem,7.4vw,6.2rem);line-height:1;letter-spacing:-.035em;max-width:12ch}
+.a-hero .lead{margin:22px auto 0}
+.a-hero .actions{justify-content:center}
+.actions .btn{min-width:230px;height:50px}
+.phones{list-style:none;display:flex;justify-content:center;align-items:flex-start;gap:clamp(16px,3vw,40px);margin-top:clamp(50px,7vw,80px)}
+.phones li{width:min(28vw,270px);flex:none}
+.phones li:nth-child(2){margin-top:-28px}
+.phone{border-radius:40px;padding:9px;background:#111;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.phone img{display:block;width:100%;height:auto;border-radius:32px}
+.phones span{display:block;margin-top:18px;font-weight:600;font-size:1.0625rem}
+.phones small{display:block;margin-top:4px;color:var(--muted);font-size:.9375rem}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+.cards li{background:#fff;border-radius:26px;padding:clamp(26px,3vw,36px);box-shadow:0 8px 30px rgba(0,0,0,.05)}
+.cards .dot{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--red);color:var(--red)}
+.cards svg{width:24px;height:24px}
+.cards h3{margin-top:18px;font-size:1.25rem;font-weight:600}
+.cards p{margin-top:8px;color:var(--muted)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.team p{font-size:1.1875rem;color:var(--muted);max-width:40ch}
+.team ul{list-style:none;display:grid;gap:12px}
+.team li{display:flex;gap:14px;align-items:center;font-size:1.0625rem;font-weight:500;padding:16px 20px;border-radius:18px;background:#fff}
+.team li svg{width:22px;height:22px;flex:none;color:var(--red)}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(36px,5vw,56px)}
+.install div{background:var(--soft);border-radius:26px;padding:clamp(26px,3vw,36px)}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
+.stats li{border-top:2px solid var(--red);padding-top:20px}
+.stats b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,7vw,5.6rem);line-height:.9;color:var(--red);letter-spacing:-.035em}
+.stats span{display:block;margin-top:12px;font-size:1.125rem;font-weight:600}
+.install h3{font-size:1.25rem;font-weight:600}
+.install ol{margin:14px 0 0 1.2em;color:var(--muted);display:grid;gap:8px}
+@media (max-width:899px){
+  .phones{flex-direction:column;align-items:center;gap:44px}
+  .phones li{width:min(72vw,280px)}
+  .phones li:nth-child(2){margin-top:0}
+  .cards,.team,.install,.stats{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%;min-width:0}
+  .phones li{width:min(62vw,250px)}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" data-open="false" aria-label="Navigation principale">
+  <div class="nav-in">
+    <a class="logo" href="/"><img src="photos/logo-ocdlr-noir.png" alt="O Cœur de la Rue" width="642" height="160"></a>
+    <ul class="nav-links">
+      <li><a href="/#terrain">Le terrain</a></li>
+      <li><a href="/#programmes">Programmes</a></li>
+      <li><a href="/impact">Impact</a></li>
+      <li><a href="/partenaires">Partenaires</a></li>
+      <li><a href="/benevole">Bénévolat</a></li>
+      <li><a href="/aide">Besoin d’aide</a></li>
+      <li><a href="/appli" aria-current="page">L’appli</a></li>
+    </ul>
+    <a class="btn btn-red btn-small" href="/dons">Faire un don</a>
+    <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" aria-hidden="true">
+  <ul>
+    <li><a href="/">Accueil</a></li>
+    <li><a href="/#programmes">Programmes</a></li>
+    <li><a href="/impact">Impact</a></li>
+      <li><a href="/partenaires">Partenaires</a></li>
+    <li><a href="/benevole">Bénévolat</a></li>
+    <li><a href="/aide">Besoin d’aide</a></li>
+    <li><a href="/appli">L’appli</a></li>
+  </ul>
+  <a class="btn btn-red" href="/dons">Faire un don</a>
+</div>
+
+<main>
+  <section class="a-hero">
+    <p class="kicker">Fait maison</p>
+    <h1>Notre application.</h1>
+    <p class="lead">Nous l’avons construite nous-mêmes, pour que chacun trouve sa place dans l’association : bénévoles, étudiants, familles et toute l’équipe.</p>
+    <div class="actions">
+      <a class="btn btn-red" href="https://app.ocoeurdelarue.org">Ouvrir l’application</a>
+      <a class="btn btn-line" href="#installer">L’installer</a>
+    </div>
+    <ul class="phones">
+      <li><div class="phone"><img src="photos/appli-agenda.jpg" loading="lazy" decoding="async" alt="L’agenda des actions dans l’espace bénévoles" width="560" height="1212"></div><span>Bénévoles</span><small>Tes actions, tes dates, tes heures.</small></li>
+      <li><div class="phone"><img src="photos/appli-solidarite.jpg" loading="lazy" decoding="async" alt="L’accueil de l’espace solidarité" width="560" height="1212"></div><span>Étudiants et familles</span><small>Ta demande, en toute discrétion.</small></li>
+      <li><div class="phone"><img src="photos/appli-carte.jpg" loading="lazy" decoding="async" alt="La carte des lieux solidaires, avec le café de l’association" width="560" height="1212"></div><span>Tout le monde</span><small>La carte des lieux utiles, avec le nôtre.</small></li>
+    </ul>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <h2 class="h2">Une appli pour chacun.</h2>
+      <ul class="cards">
+        <li><span class="dot"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="48" width="176" height="168" rx="16"/><path d="M40 96h176M88 28v40M168 28v40"/></svg></span><h3>Tu es bénévole</h3><p>Tu choisis tes actions et tes dates, tu reçois un rappel la veille, et tes heures sont comptées pour ton attestation.</p></li>
+        <li><span class="dot"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="44" y="104" width="168" height="112" rx="16"/><path d="M88 104V76a40 40 0 0 1 80 0v28"/></svg></span><h3>Tu as besoin d’aide</h3><p>Tu fais ta demande en toute discrétion. Quand une place peut t’être proposée, tu la confirmes en un clic.</p></li>
+        <li><span class="dot"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 232s-72-64-72-128a72 72 0 0 1 144 0c0 64-72 128-72 128Z"/><circle cx="128" cy="104" r="28"/></svg></span><h3>Tu cherches une solution</h3><p>Se nourrir, se loger, se soigner : des guides et une carte des lieux utiles, ouverts à tous, sans compte.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <h2 class="h2">Son premier mois.</h2>
+      <p class="lead">Du 21 novembre au 21 décembre 2026, dans l’appli :</p>
+      <ul class="stats">
+        <li><b>232</b><span>bénévoles inscrits</span></li>
+        <li><b>79</b><span>étudiants inscrits</span></li>
+        <li><b>26</b><span>actions organisées</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap team">
+      <div>
+        <h2 class="h2">Et côté équipe.</h2>
+        <p class="lead">L’appli nous sert aussi à bien nous organiser. Moins de papier, moins de messages perdus, plus de temps pour les gens.</p>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="48" width="176" height="168" rx="16"/><path d="M40 96h176M88 28v40M168 28v40"/></svg>On prépare chaque action et chaque équipe.</li>
+        <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="64" height="64" rx="8"/><rect x="152" y="40" width="64" height="64" rx="8"/><rect x="40" y="152" width="64" height="64" rx="8"/><path d="M152 152h24v24M216 152v64h-40M152 200v16"/></svg>On accueille chacun aux distributions grâce à son QR code.</li>
+        <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 200V64a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16v96a16 16 0 0 1-16 16H80Z"/></svg>On échange entre bénévoles dans la communauté.</li>
+        <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 216h176"/><path d="M72 216v-72M128 216V88M184 216v-120"/></svg>On suit notre impact, action après action.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="light" id="installer">
+    <div class="wrap">
+      <h2 class="h2">Sur ton téléphone.</h2>
+      <p class="lead">Pas besoin de store : l’appli s’ajoute à ton écran d’accueil en quelques secondes.</p>
+      <div class="install">
+        <div><h3>Sur iPhone</h3><ol><li>Ouvre l’application dans Safari.</li><li>Touche le bouton Partager.</li><li>Choisis « Sur l’écran d’accueil ».</li></ol></div>
+        <div><h3>Sur Android</h3><ol><li>Ouvre l’application dans Chrome.</li><li>Touche le menu en haut à droite.</li><li>Choisis « Installer l’application ».</li></ol></div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-red" href="https://app.ocoeurdelarue.org">Ouvrir l’application</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="logo" href="/"><img src="photos/logo-ocdlr-noir.png" alt="O Cœur de la Rue" width="642" height="160"></a>
+      <p>8 rue du Général Humbert<br>75014 Paris</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:contact@ocoeurdelarue.org">contact@ocoeurdelarue.org</a></li>
+        <li><a href="/aide">Demander une aide</a></li>
+        <li><a href="/appli">Notre application</a></li>
+        <li><a href="https://linktr.ee/ocoeurdelarue" rel="noopener">linktr.ee/ocoeurdelarue</a></li>
+        <li><a href="https://336a3cbf.sibforms.com/serve/MUIFAFg9O30t7Ai0Cu1RleWuU8mhEfsEc1Feg5h86WXoxyOUVPqxuZgJB4Ouy8wW7LwG-ygiEeWT3yXknZLe30Wl47QyjIV6huYPHaKWK8aZIiVfnXhdOXcvhdVTp1SRJkEzeFFn2Qgo1emuzBKKhKY30wDWYYg-MFVbx5a2af07SN0Telo36t8cYjUIrBgpiEuJ8kzrL3SB2ZpG" rel="noopener" target="_blank">Newsletter</a></li>
+        <li><a href="https://g.page/r/CVjfJr846ciaEAE/review" rel="noopener" target="_blank">Avis Google</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Nous suivre</h2>
+      <ul>
+        <li><a href="https://app.ocoeurdelarue.org/impact">Suivre notre impact</a></li>
+        <li><a href="https://instagram.com/Ocoeur2larue" rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@ocoeur2larue" rel="noopener" target="_blank">TikTok</a></li>
+        <li><a href="https://www.youtube.com/channel/UC0jvxvRueylT-3jmI7A1AdA" rel="noopener" target="_blank">YouTube</a></li>
+        <li><a href="https://www.facebook.com/Ocoeur2larue" rel="noopener" target="_blank">Facebook</a></li>
+        <li><a href="https://www.linkedin.com/company/oceur2larue" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://www.snapchat.com/@ocoeur2larue" rel="noopener" target="_blank">Snapchat</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-legal">© 2026 O Cœur de la Rue. Association loi 1901. <a href="/mentions-legales">Mentions légales et confidentialité</a></p>
+</footer>
+
+<script>
+(() => {
+  const nav = document.querySelector('.nav'), btn = document.querySelector('.menu-btn'), menu = document.querySelector('.mobile-menu');
+  const set = o => { nav.dataset.open = o; btn.setAttribute('aria-expanded', o); menu.setAttribute('aria-hidden', !o); };
+  btn.addEventListener('click', () => set(nav.dataset.open !== 'true'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0a115e1a55874b6b82db094a7e215927"}'></script>
+</body>
+</html>
