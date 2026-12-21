@@ -28,6 +28,7 @@
 <style>
 .p-hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:var(--black)}
 .p-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-hero img{object-position:72% 54%}  /* cabas et main au centre, sur téléphone comme sur ordinateur */
 .p-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.15) 100%)}
 .p-hero-in{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 22px clamp(50px,9vh,100px)}
 .p-hero h1{font-family:var(--display);font-weight:900;font-size:clamp(2.67rem,8.2vw,6.97rem);line-height:1;max-width:11ch;letter-spacing:-.035em}
