@@ -60,6 +60,25 @@
   .steps li + li{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.16);margin-top:30px}
 }
 
+/* Frise de l'inscription (21/12/2026) : horizontale sur ordinateur, verticale sur téléphone */
+.frise{list-style:none;position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin-top:clamp(40px,6vw,64px)}
+.frise::before{content:"";position:absolute;top:27px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--red)}
+.frise li{position:relative;text-align:center;padding:0 14px}
+.frise .dot{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--red);color:var(--red)}
+.frise li:first-child .dot{background:var(--red);color:#fff}
+.frise svg{width:26px;height:26px}
+.frise h3{margin-top:16px;font-size:1.2rem;font-weight:600}
+.frise p{margin:6px auto 0;color:var(--muted);max-width:24ch}
+@media (max-width:899px){
+  .frise{grid-template-columns:1fr;row-gap:30px}
+  .frise::before{display:none}
+  .frise li:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:-30px;width:2px;background:var(--red)}
+  .frise li{text-align:left;padding:4px 0 0 78px;min-height:56px}
+  .frise .dot{position:absolute;left:0;top:0}
+  .frise h3{margin-top:0}
+  .frise p{margin-left:0}
+}
+
 /* thème clair */
 .p-hero{color:#fff}
 .light{background:#fff}
@@ -112,11 +131,11 @@
   <section class="dark">
     <div class="wrap">
       <h2 class="h2">Comment ça se passe.</h2>
-      <ol class="steps">
-        <li><b>1</b><h3>Tu crées ton compte</h3><p>Dans notre application, avec ton numéro de portable.</p></li>
-        <li><b>2</b><h3>Tu fais ta demande</h3><p>En tant qu’étudiant ou famille.</p></li>
-        <li><b>3</b><h3>On étudie ta demande</h3><p>L’équipe te répond dans l’application.</p></li>
-        <li><b>4</b><h3>Tu es prévenu</h3><p>Quand une place peut t’être proposée, tu la confirmes en un clic.</p></li>
+      <ol class="frise" style="--n:4">
+        <li><span class="dot"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="108" cy="100" r="52"/><path d="M24 204c20-32 50-48 84-48s64 16 84 48"/><path d="M204 76v56M176 104h56"/></svg></span><h3>Tu crées ton compte</h3><p>Dans notre application, avec ton numéro de portable.</p></li>
+        <li><span class="dot"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M92 216H48v-44L164 56l44 44Z"/><path d="M136 84l44 44"/></svg></span><h3>Tu fais ta demande</h3><p>En tant qu’étudiant ou famille.</p></li>
+        <li><span class="dot"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M64 32h128M64 224h128"/><path d="M72 32c0 56 56 72 56 96s-56 40-56 96M184 32c0 56-56 72-56 96s56 40 56 96"/></svg></span><h3>On étudie ta demande</h3><p>L’équipe te répond dans l’application.</p></li>
+        <li><span class="dot"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 108a72 72 0 0 1 144 0c0 36 8 60 20 80H36c12-20 20-44 20-80Z"/><path d="M100 216a28 28 0 0 0 56 0"/></svg></span><h3>Tu es prévenu</h3><p>Quand une place peut t’être proposée, tu la confirmes en un clic.</p></li>
       </ol>
       <div class="actions">
         <a class="btn btn-red" href="https://app.ocoeurdelarue.org/solidarite#/inscription">Créer mon compte</a>
