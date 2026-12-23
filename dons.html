@@ -44,16 +44,33 @@
 .proof-num{font-family:var(--display);font-weight:900;font-size:clamp(4.1rem,13.1vw,10.7rem);line-height:.8;color:var(--red);letter-spacing:-.035em}
 .proof-num small{display:block;font-size:.22em;line-height:1;color:var(--ink);margin-top:14px;font-weight:700;letter-spacing:-.015em}
 .proof-txt{font-size:1.1875rem;max-width:34ch}
-.give{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(40px,6vw,64px)}
-.give-card{border-radius:26px;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:14px;min-height:300px}
-.give-card h3{font-family:var(--display);font-weight:800;font-size:clamp(1.64rem,2.79vw,2.25rem);line-height:1;letter-spacing:-.035em}
-.give-card p{flex:1;max-width:34ch}
-.give-main{background:var(--red);color:#fff}
-.give-main .btn{background:#fff;color:#000;align-self:flex-start}
-.give-main .tag{align-self:flex-start;background:#fff;color:var(--red);font-weight:800;font-size:.8125rem;letter-spacing:.02em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.give-main p.give-note{flex:0;font-weight:700}
-.give-alt{border:1.5px solid rgba(255,255,255,.25)}
-.give-alt .btn{align-self:flex-start}
+.don{margin-top:clamp(40px,6vw,64px);background:var(--red);color:#fff;border-radius:26px;padding:clamp(26px,3.6vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.don-col{display:flex;flex-direction:column;gap:16px}
+.don-step{font-weight:700;font-size:.875rem;opacity:.85}
+.don-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.22);border-radius:999px;padding:4px}
+.don-seg button{position:relative;z-index:1;border:0;background:none;color:#fff;font:600 .9375rem var(--text);padding:12px 8px;border-radius:999px;cursor:pointer;min-height:44px;transition:color .3s}
+.don-seg button[aria-pressed=true]{color:var(--red)}
+.don-seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:999px;transition:transform .35s var(--ease)}
+.don-seg[data-m=une] i{transform:translateX(100%)}
+.don-amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.don-amts button{border:1.5px solid rgba(255,255,255,.55);background:none;color:#fff;font:800 1.15rem var(--display);letter-spacing:-.02em;border-radius:16px;padding:14px 4px;cursor:pointer;min-height:52px;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
+.don-amts button:active,.don-go:active{transform:scale(.97)}
+.don-amts button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.don-autre{display:none;align-items:center;gap:10px;font-weight:700}
+.don-autre.on{display:flex}
+.don-autre input{flex:1;font:700 1.1rem var(--text);padding:13px 16px;border-radius:14px;border:0;color:#111;width:100%}
+.don-cost{background:rgba(0,0,0,.18);border-radius:16px;padding:14px 18px;font-size:.9375rem;line-height:1.45}
+.don-cost b{font-family:var(--display);font-weight:900;font-size:1.35rem;letter-spacing:-.02em}
+.don-cost span{opacity:.85}
+.don-go{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:var(--red);font:700 1.0625rem var(--text);border-radius:999px;padding:17px 22px;text-decoration:none;min-height:54px;text-align:center;transition:transform .35s var(--ease)}
+.don-sub{font-size:.8125rem;color:rgba(255,255,255,.88);margin-top:-8px}
+.don-pp-link{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;border:1.5px solid #fff;color:#fff;font:600 1rem var(--text);text-decoration:none;padding:0 22px}
+.don-pp{min-height:54px}
+.don-pp.off{visibility:hidden;height:0;min-height:0;overflow:hidden;margin-top:-16px}
+.don [hidden]{display:none}
+.don-msg{background:#000;color:#fff;border-radius:14px;padding:12px 16px;font-size:.875rem}
+.don-fine{font-size:.8125rem;color:rgba(255,255,255,.85);display:flex;gap:8px;align-items:center}
+.don button:focus-visible,.don a:focus-visible,.don input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tax{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--line)}
 .tax div{padding:30px 30px 0 0}
 .tax div + div{padding-left:30px;border-left:1px solid var(--line)}
@@ -63,7 +80,8 @@
 .other{margin-top:22px;font-size:1.0625rem;color:var(--night-muted)}
 .other a{color:#fff}
 @media (max-width:899px){
-  .proof,.give,.tax{grid-template-columns:1fr}
+  .proof,.don,.tax{grid-template-columns:1fr}
+  .don-amts button{font-size:1rem;padding:12px 2px}
   .tax div + div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:30px}
 }
 
@@ -73,7 +91,6 @@
 .dark{background:var(--soft);color:var(--ink)}
 .dark .lead,.other,.steps p,.ways p{color:var(--muted)}
 .other a{color:var(--ink)}
-.give-alt{background:#fff;border:0;box-shadow:0 8px 30px rgba(0,0,0,.06)}
 .steps,.steps li + li,.ways,.ways li,.ways li:nth-child(even){border-color:var(--line)!important}
 .mission{box-shadow:0 20px 50px rgba(0,0,0,.12)}
 </style>
@@ -128,19 +145,25 @@
   <section class="dark" id="donner">
     <div class="wrap">
       <h2 class="h2">Donner.</h2>
-      <p class="lead">Une fois ou tous les mois, par HelloAsso ou par PayPal.</p>
-      <div class="give">
-        <div class="give-card give-main">
-          <span class="tag">Recommandé</span>
-          <h3>Don mensuel ou ponctuel</h3>
-          <p>Choisis ton montant, une fois ou chaque mois. Le don mensuel, même petit, nous permet de prévoir les courses et les maraudes. Paiement sécurisé, reçu fiscal envoyé automatiquement par mail.</p>
-          <p class="give-note">10&nbsp;€ par mois te reviennent à 3,40&nbsp;€ après réduction d’impôt.</p>
-          <a class="btn" href="/aller/don-helloasso" rel="noopener" target="_blank">Faire un don sur HelloAsso</a>
+      <p class="lead">Chaque mois ou une fois. Tu choisis, on s’occupe du reste.</p>
+      <div class="don" data-don>
+        <div class="don-col">
+          <p class="don-step">1. Ton don</p>
+          <div class="don-seg" data-seg data-m="mois" role="group" aria-label="Fréquence du don"><i></i><button type="button" data-m="mois" aria-pressed="true">Chaque mois</button><button type="button" data-m="une" aria-pressed="false">Une fois</button></div>
+          <div class="don-amts" data-amts role="group" aria-label="Montant du don"><button type="button" data-a="5" aria-pressed="false">5&nbsp;€</button><button type="button" data-a="10" aria-pressed="true">10&nbsp;€</button><button type="button" data-a="20" aria-pressed="false">20&nbsp;€</button><button type="button" data-a="autre" aria-pressed="false">Autre</button></div>
+          <label class="don-autre" data-autre><input type="number" min="1" max="10000" step="any" inputmode="decimal" aria-label="Autre montant en euros" placeholder="Ton montant"><span>€</span></label>
+          <p class="don-cost" data-cost aria-live="polite">Avec ton reçu fiscal HelloAsso, ton don te revient à <b>3,40&nbsp;€</b> par mois.<br><span>66&nbsp;% de 10&nbsp;€ sont déduits de tes impôts, dans la limite de 20&nbsp;% de tes revenus.</span></p>
         </div>
-        <div class="give-card give-alt">
-          <h3>Avec PayPal</h3>
-          <p>Si tu as déjà un compte PayPal. Pour recevoir ton reçu fiscal, écris-nous après ton don.</p>
-          <a class="btn btn-line" href="/aller/don-paypal" rel="noopener" target="_blank">Donner sur PayPal</a>
+        <div class="don-col">
+          <p class="don-step">2. Ton paiement</p>
+          <a class="don-go" data-go href="/aller/don-helloasso" target="_blank" rel="noopener">Donner 10&nbsp;€ par mois avec HelloAsso <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg></a>
+          <p class="don-sub" data-ha-sub>Sur HelloAsso, choisis le don mensuel et ton montant. Reçu fiscal par mail. Tu arrêtes quand tu veux.</p>
+          <a class="don-pp-link" data-pp-link href="/aller/don-paypal" target="_blank" rel="noopener">Donner avec PayPal</a>
+          <div class="don-pp off" data-pp-once></div>
+          <div class="don-pp off" data-pp-mois></div>
+          <p class="don-sub" data-pp-sub>Tu choisis ton montant sur PayPal.</p>
+          <p class="don-msg" data-msg role="status" hidden></p>
+          <p class="don-fine"><svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="88" width="176" height="128" rx="8"/><path d="M88,88V56a40,40,0,0,1,80,0V88"/></svg><span>Paiement sécurisé. Chaque don arrive dans nos comptes et dans l’appli.</span></p>
         </div>
       </div>
       <p class="other">Des invendus, du matériel, des vêtements&nbsp;? <a href="mailto:contact@ocoeurdelarue.org?subject=Don%20en%20nature">Écris-nous</a>, on vient les chercher quand on peut.</p>
@@ -199,6 +222,117 @@
   const set = o => { nav.dataset.open = o; btn.setAttribute('aria-expanded', o); menu.setAttribute('aria-hidden', !o); };
   btn.addEventListener('click', () => set(nav.dataset.open !== 'true'));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+})();
+</script>
+<script>
+// Donner : montant, fréquence, coût réel ; HelloAsso (montant déjà rempli pour un don ponctuel) et PayPal (ponctuel et mensuel)
+// Sans réponse de l'appli, ou sans clés posées, les liens habituels restent en place.
+(() => {
+  const root = document.querySelector('[data-don]');
+  if (!root) return;
+  const APP = 'https://app.ocoeurdelarue.org';
+  const AMTS = { mois: [5, 10, 20], une: [20, 50, 100] };
+  const MAX = 10000;
+  const st = { m: 'mois', a: 10, other: false };
+  let cfg = null, pp = { once: false, mois: false };
+  const $ = (q) => root.querySelector(q);
+  const eur = (n) => (Math.round(n * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + '\u00a0€';
+  const ok = () => st.a >= 1 && st.a <= MAX;
+  const ARROW = $('[data-go] svg').outerHTML;
+  const msg = (t) => { const el = $('[data-msg]'); el.textContent = t || ''; el.hidden = !t; };
+  const draw = () => {
+    const per = st.m === 'mois' ? ' par mois' : '';
+    $('[data-seg]').dataset.m = st.m;
+    root.querySelectorAll('[data-seg] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === st.m));
+    $('[data-amts]').innerHTML = AMTS[st.m].map((a) => `<button type="button" data-a="${a}" aria-pressed="${!st.other && st.a === a}">${a}\u00a0€</button>`).join('') + `<button type="button" data-a="autre" aria-pressed="${st.other}">Autre</button>`;
+    $('[data-autre]').classList.toggle('on', st.other);
+    $('[data-cost]').innerHTML = st.a > MAX ? 'Au-delà de 10\u00a0000\u00a0€, écris-nous à <a href="mailto:contact@ocoeurdelarue.org" style="color:#fff">contact@ocoeurdelarue.org</a>.'
+      : ok() ? `Avec ton reçu fiscal HelloAsso, ton don te revient à <b>${eur(st.a * 0.34)}</b>${per}.<br><span>66\u00a0% de ${eur(st.a)} sont déduits de tes impôts, dans la limite de 20\u00a0% de tes revenus.</span>` : 'Choisis un montant.';
+    // HelloAsso : don ponctuel avec le montant déjà rempli ; don mensuel sur notre formulaire HelloAsso
+    const go = $('[data-go]'), direct = cfg && cfg.helloasso && st.m === 'une' && ok();
+    go.href = direct ? `${APP}/api/dons/helloasso?montant=${encodeURIComponent(st.a)}` : '/aller/don-helloasso';
+    if (direct) go.removeAttribute('target'); else go.target = '_blank';
+    go.innerHTML = (ok() ? `Donner ${eur(st.a)}${per} avec HelloAsso ` : 'Donner avec HelloAsso ') + ARROW;
+    $('[data-ha-sub]').textContent = st.m === 'mois' ? 'Sur HelloAsso, choisis le don mensuel et ton montant. Reçu fiscal par mail. Tu arrêtes quand tu veux.'
+      : direct ? 'Le montant est déjà rempli. Reçu fiscal par mail.' : 'Reçu fiscal par mail.';
+    // PayPal : boutons sur la page quand ils sont prêts, sinon le lien habituel
+    const live = pp.once && pp.mois;
+    const showOnce = live && st.m === 'une' && ok(), showMois = live && st.m === 'mois' && ok() && Number.isInteger(st.a);
+    $('[data-pp-link]').hidden = live;
+    // les boutons PayPal restent dans la page (repliés) pour garder leur taille
+    $('[data-pp-once]').classList.toggle('off', !showOnce);
+    $('[data-pp-mois]').classList.toggle('off', !showMois);
+    $('[data-pp-sub]').textContent = !live ? 'Tu choisis ton montant sur PayPal.'
+      : st.m === 'mois' && ok() && !Number.isInteger(st.a) ? 'Chaque mois avec PayPal : un montant en euros ronds (par exemple 7\u00a0€).'
+      : !ok() ? 'Choisis un montant pour payer avec PayPal.'
+      : st.m === 'mois' ? 'Don mensuel PayPal, au montant que tu veux : tu l’arrêtes quand tu veux depuis ton compte PayPal.' : 'Avec ton compte PayPal ou ta carte, sans quitter la page.';
+  };
+  root.addEventListener('click', (e) => {
+    const m = e.target.closest('[data-seg] button'), b = e.target.closest('[data-a]');
+    if (m) { st.m = m.dataset.m; st.other = false; st.a = AMTS[st.m][1]; msg(''); draw(); }
+    else if (b) {
+      msg('');
+      if (b.dataset.a === 'autre') { st.other = true; st.a = Number($('[data-autre] input').value) || 0; draw(); $('[data-autre] input').focus(); }
+      else { st.other = false; st.a = Number(b.dataset.a); draw(); }
+    }
+  });
+  $('[data-autre] input').addEventListener('input', (e) => { st.a = Math.round(Math.max(0, Number(e.target.value) || 0) * 100) / 100; draw(); });
+
+  if (new URLSearchParams(location.search).get('paiement') === 'erreur') msg('Le paiement HelloAsso n’a pas pu démarrer. Réessaie dans un instant ou choisis PayPal.');
+
+  const api = (path, data) => fetch(APP + path, { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
+    .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok, d })));
+  const sdk = (ns, params) => new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://www.paypal.com/sdk/js?' + new URLSearchParams(params);
+    s.dataset.namespace = ns;
+    s.onload = () => (window[ns] ? resolve(window[ns]) : reject(new Error(ns)));
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+  const STYLE = { layout: 'vertical', color: 'white', shape: 'pill', label: 'paypal', height: 50 };
+  const merci = () => { location.href = '/merci-don?via=paypal'; };
+  const rate = () => msg('Le paiement PayPal n’a pas abouti. Réessaie ou choisis HelloAsso.');
+
+  fetch(APP + '/api/dons/config').then((r) => (r.ok ? r.json() : null)).then((c) => {
+    if (!c) return;
+    cfg = c;
+    draw();
+    if (!c.paypal || !c.paypal.clientId || !c.paypal.planId) return;
+    const base = { 'client-id': c.paypal.clientId, currency: 'EUR', components: 'buttons', 'disable-funding': 'paylater,credit', locale: 'fr_FR' };
+    return Promise.all([
+      sdk('paypalUneFois', { ...base, intent: 'capture' }),
+      sdk('paypalMensuel', { ...base, intent: 'subscription', vault: 'true' }),
+    ]).then(([once, mois]) => Promise.all([
+      once.Buttons({
+        style: STYLE,
+        onClick: (d, actions) => (st.m === 'une' && ok() ? actions.resolve() : actions.reject()),
+        createOrder: () => api('/api/dons/paypal/commande', { montant: String(st.a) }).then(({ ok: fine, d }) => {
+          if (!fine || !d.id) throw new Error(d.error || 'commande');
+          return d.id;
+        }),
+        onApprove: (data, actions) => api('/api/dons/paypal/encaisser', { id: data.orderID }).then(({ ok: fine, d }) => {
+          if (fine && d.ok) return merci();
+          if (d.retry) return actions.restart();
+          throw new Error(d.error || 'encaisser');
+        }),
+        onError: rate,
+      }).render($('[data-pp-once]')),
+      mois.Buttons({
+        style: STYLE,
+        onClick: (d, actions) => (st.m === 'mois' && ok() && Number.isInteger(st.a) ? actions.resolve() : actions.reject()),
+        createSubscription: (d, actions) => actions.subscription.create({
+          plan_id: c.paypal.planId,
+          quantity: String(st.a),
+          application_context: { brand_name: 'O Cœur de la Rue', shipping_preference: 'NO_SHIPPING', user_action: 'SUBSCRIBE_NOW' },
+        }),
+        onApprove: merci,
+        onError: rate,
+      }).render($('[data-pp-mois]')),
+    ])).then(() => { pp = { once: true, mois: true }; draw(); });
+  }).catch(() => { /* on garde les liens habituels */ });
+
+  draw();
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0a115e1a55874b6b82db094a7e215927"}'></script>
